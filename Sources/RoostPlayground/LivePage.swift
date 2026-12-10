@@ -32,13 +32,20 @@ struct PlaygroundLivePage<View: Interactive>: Sendable {
         let (csrf, protected) = csrfToken(conn: conn)
         conn = protected
         let owner = try owner(conn)
-        let mount = try await host.mount(owner: owner, context: context)
-        let root = "esw-live-" + mount.id
-        let fragment = """
-        <div id="\(ESW.escape(root))" data-esw-live data-esw-id="\(ESW.escape(mount.id))" data-esw-state="connecting" data-esw-stream="\(ESW.escape(path))/\(mount.id)/stream" data-esw-event="\(ESW.escape(path))/\(mount.id)/event" data-esw-csrf="\(ESW.escape(csrf))">\(mount.render.html)</div>
-        <script type="module" src="\(ESW.escape(path))/assets/esw-live.js"></script>
-        """
-        return conn.html(layout(fragment)).putRespHeader(.cacheControl, "private, no-store")
+        do {
+            let mount = try await host.mount(owner: owner, context: context)
+            let root = "esw-live-" + mount.id
+            let fragment = """
+            <div id="\(ESW.escape(root))" data-esw-live data-esw-id="\(ESW.escape(mount.id))" data-esw-state="connecting" data-esw-stream="\(ESW.escape(path))/\(mount.id)/stream" data-esw-event="\(ESW.escape(path))/\(mount.id)/event" data-esw-csrf="\(ESW.escape(csrf))">\(mount.render.html)</div>
+            <script type="module" src="\(ESW.escape(path))/assets/esw-live.js"></script>
+            """
+            return conn.html(layout(fragment)).putRespHeader(.cacheControl, "private, no-store")
+        } catch LiveError.capacity {
+            // Instances without a subscriber free their slots after the host's 30-second idle timeout.
+            return conn.respond(status: .serviceUnavailable, body: .string("Too many live views are open. Try again in a moment."))
+                .putRespHeader(.retryAfter, "30")
+                .putRespHeader(.cacheControl, "no-store")
+        }
     }
 
     /// The page's asset, stream, and event routes, served by ``LiveController``.

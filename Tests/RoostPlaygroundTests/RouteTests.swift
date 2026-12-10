@@ -59,6 +59,26 @@ private struct RouteController: Controller {
     }
 }
 
+private struct FullApp: RoostApp {
+    let live = PlaygroundLivePage(RouteCounter(), capacity: 1)
+    let store = MemorySessionStore()
+    var sessionStore: SessionStore? { store }
+    @RouteBuilder var routes: [Route] {
+        scope("/", plugs: [live.assignment]) {
+            GET("/", RouteController.self, .page)
+        }
+    }
+}
+
+@Test func aFullHostAnswersThePageWithServiceUnavailable() async throws {
+    let app = try await TestApp(FullApp.self)
+    #expect(try await app.browser().get("/").status == .ok)
+    let refused = try await app.browser().get("/")
+    #expect(refused.status == .serviceUnavailable)
+    #expect(refused.header("Retry-After") == "30")
+    #expect(!refused.text.contains("data-esw-live"))
+}
+
 @Test func liveRoutesEnforceSessionsCSRFValidationAndRevocation() async throws {
     let app = try await TestApp(RouteApp.self)
     let browser = app.browser(), outsider = app.browser()
