@@ -9,6 +9,8 @@ struct LivePackets: Sendable {
 
 /// Bounded forwarding plus heartbeats. The response producer awaits each
 /// socket write; queue overflow terminates the stream and forces a snapshot.
+/// A closed connection is only noticed when a write fails, a few heartbeats
+/// after the browser left, and the host's idle timeout starts then.
 func livePackets(_ updates: AsyncStream<LiveUpdate>) -> LivePackets {
     let (stream, continuation) = AsyncStream<String>.makeStream(bufferingPolicy: .bufferingOldest(16))
     let forward = Task {
@@ -23,7 +25,7 @@ func livePackets(_ updates: AsyncStream<LiveUpdate>) -> LivePackets {
     let heartbeat = Task {
         do {
             while !Task.isCancelled {
-                try await Task.sleep(for: .seconds(15))
+                try await Task.sleep(for: .seconds(5))
                 guard case .enqueued = continuation.yield(": heartbeat\n\n") else { continuation.finish(); return }
             }
         } catch {}
