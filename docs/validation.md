@@ -98,6 +98,13 @@ SwiftPM also synchronized the lockfile with the neighboring Roost manifest's exi
 - Spectro 2.3.0 puts Noora behind a `RichTerminal` trait, and Roost 2.1.2 enables only Spectro's `CLI` trait, so `roost spectro` builds the app's own spectro with plain-text output. With Roost 2.1.2, a fresh playground resolve fetches 40 packages and 453 MB of sources, down from 43 and 542 MB in 1.0.2; Noora is gone.
 - The runtime uses ESW 1.6's `Interactive` name, so the build has no deprecation warnings.
 
+## Release 1.0.5, 2026-12-10
+
+- A preview resolves its own dependencies, without this package's pins. swift-roost 2.5.0 raised its minimum to macOS 15, so a preview built from an empty cache stopped with "The package product 'Roost' requires minimum platform version 15.0 for the macOS platform, but this target supports 14.0". The package and the generated preview now target macOS 15 and require Roost 2.5. A later release of a dependency can break a published playground the same way.
+- A page request made while the live host held its 1,000 instances answered 500; it now answers 503 with `Retry-After: 30`, the host's idle timeout.
+- ESW 1.10 closes a live instance 30 seconds after its last subscriber left. A closed connection is only noticed when a heartbeat write fails, so with 15-second heartbeats an instance outlived its browser by 56 to 83 seconds, measured with `curl` against the preview server. With 5-second heartbeats it is gone between 41 and 53 seconds after the close. A connection that drops without closing is not noticed until TCP gives up.
+- With ESW 1.10.0, Roost 2.5.0, Spectro 2.6.0 and Nexus 2.1.0 resolved into an empty cache, the 30 Swift tests and the 15 browser acceptance checks passed locally and in CI.
+
 ## Limits
 
 Installing with Mint needs macOS 26 or later; on macOS 15, run from a clone (see the release 1.0.0 notes above).
