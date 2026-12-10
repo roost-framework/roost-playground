@@ -2,7 +2,7 @@
 
 A live Swift application in one file, powered by ESW Live and Roost (the renamed Peregrine framework). Save it, let Swift compile, and see the new version in your browser.
 
-**[Roost Playground 1.0](https://github.com/roost-framework/roost-playground/releases/latest)** runs on **macOS 14+ with Swift 6.3+**. It builds against published ESW 1.10, Roost 2.1, and Nexus 2.1.
+**[Roost Playground 1.0](https://github.com/roost-framework/roost-playground/releases/latest)** runs on **macOS 15+ with Swift 6.3+**. It builds against published ESW 1.10, Roost 2.5, and Nexus 2.1.
 
 ## Quick start
 
@@ -17,7 +17,7 @@ roost-playground new Counter.swift
 
 Mint links the command into `~/.mint/bin`; add that directory to your `PATH`. To upgrade, install a newer release tag the same way.
 
-On macOS 14 and 15, Swift 6.3 comes from a swift.org toolchain, and Mint's release build of the command fails to launch there (`Symbol not found: …isIsolatingCurrentContext…`). Run from a clone instead; macOS 26 with Xcode 26.4 or later is unaffected.
+On macOS 15, Swift 6.3 comes from a swift.org toolchain, and Mint's release build of the command fails to launch there (`Symbol not found: …isIsolatingCurrentContext…`). Run from a clone instead; macOS 26 with Xcode 26.4 or later is unaffected.
 
 Or run it from a clone:
 

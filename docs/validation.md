@@ -1,6 +1,6 @@
 # Validation
 
-Environment: local runs use macOS with Swift 6.4 (Xcode 27.2 beta toolchain); CI runs on GitHub's macOS 15 image with Swift 6.3.3 and the Xcode 26.3 SDK. Swift 6 language mode, macOS 14 deployment target.
+Environment: local runs use macOS with Swift 6.4 (Xcode 27.2 beta toolchain); CI runs on GitHub's macOS 15 image with Swift 6.3.3 and the Xcode 26.3 SDK. Swift 6 language mode, macOS 15 deployment target.
 
 ## Automated checks
 
@@ -100,7 +100,7 @@ SwiftPM also synchronized the lockfile with the neighboring Roost manifest's exi
 
 ## Limits
 
-Installing with Mint needs macOS 26 or later; on macOS 14 and 15, run from a clone (see the release 1.0.0 notes above).
+Installing with Mint needs macOS 26 or later; on macOS 15, run from a clone (see the release 1.0.0 notes above).
 
 This is a macOS first version. It watches the selected Swift file and template directory; edits to dependency repositories or additional Swift files are outside the watch set. There is no browser editor, arbitrary package dependency UI, state migration, Linux validation, or remote execution service. The first cold build includes the framework dependency graph; later edits compile incrementally.
 

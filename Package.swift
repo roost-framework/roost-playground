@@ -13,14 +13,14 @@ func dependency(_ name: String, folder: String, url: String, from version: Versi
 
 let package = Package(
     name: "RoostPlayground",
-    platforms: [.macOS(.v14)],
+    platforms: [.macOS(.v15)],
     products: [
         .library(name: "RoostPlayground", targets: ["RoostPlayground"]),
         .executable(name: "roost-playground", targets: ["PlaygroundCLI"]),
     ],
     dependencies: [
         dependency("esw", folder: "esw", url: "https://github.com/roost-framework/ESW.git", from: "1.10.0"),
-        dependency("swift-roost", folder: "Peregrine", url: "https://github.com/roost-framework/swift-roost.git", from: "2.1.2"),
+        dependency("swift-roost", folder: "Peregrine", url: "https://github.com/roost-framework/swift-roost.git", from: "2.5.0"),
         // The playground doesn't use Nexus's Vapor adapter; neither does Roost.
         dependency("nexus", folder: "Nexus", url: "https://github.com/roost-framework/Nexus.git", from: "2.1.0", traits: []),
         .package(url: "https://github.com/hummingbird-project/hummingbird.git", from: "2.0.0"),

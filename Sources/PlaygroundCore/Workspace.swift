@@ -98,7 +98,7 @@ public struct Workspace: Sendable {
         import PackageDescription
         let package = Package(
             name: "PlaygroundPage",
-            platforms: [.macOS(.v14)],
+            platforms: [.macOS(.v15)],
             products: [.executable(name: "PlaygroundPage", targets: ["PlaygroundPage"])],
             dependencies: [
                 \(library),
