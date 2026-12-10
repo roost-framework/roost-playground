@@ -1,5 +1,5 @@
 {
-  "originHash" : "7142e8b50ff676b504e037dcfbcf4f196e926058a7580878e7c9f40d894307a7",
+  "originHash" : "bf62e665a9bed77a302e10838bb93d6ec68f1629d6cb07e0e5e90e934cc52d87",
   "pins" : [
     {
       "identity" : "async-http-client",
@@ -42,8 +42,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/roost-framework/ESW.git",
       "state" : {
-        "revision" : "996c14b48c3d8074d7b15fa31004df95ca2dd6fe",
-        "version" : "1.7.0"
+        "revision" : "4ce0bc5c589840d1e4d174111a60036d21fc9f85",
+        "version" : "1.10.0"
       }
     },
     {
